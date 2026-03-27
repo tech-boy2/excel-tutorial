@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Excel函数练习册 - 增强版</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei",Arial,sans-serif;background:#f5f7fa;color:#333;line-height:1.7;padding:20px}
+.container{max-width:1100px;margin:0 auto}
+.hero{background:linear-gradient(135deg,#217346,#185C37);color:white;padding:40px;border-radius:16px;text-align:center;margin-bottom:30px}
+.hero h1{font-size:2.2em;margin-bottom:10px}
+.hero p{font-size:1.1em;opacity:0.9}
+.toc{background:white;padding:25px;border-radius:12px;margin-bottom:30px;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
+.toc h3{color:#217346;margin-bottom:15px}
+.toc li{margin:8px 0}
+.chapter{background:white;border-radius:12px;padding:30px;margin-bottom:30px;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
+.chapter h2{color:#217346;font-size:1.6em;margin-bottom:15px;border-bottom:3px solid #217346;padding-bottom:10px}
+.intro{color:#666;margin-bottom:20px;padding:15px;background:#f9f9f9;border-radius:8px;border-left:4px solid #217346}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th{background:#217346;color:white;padding:10px;text-align:left}
+td{border:1px solid #ddd;padding:8px 10px}
+tr:nth-child(even) td{background:#f9f9f9}
+.hl{background:#E2EFDA;font-weight:bold}
+.ans{background:#FCE4D6;font-weight:bold}
+.qnum{background:#E2EFDA;font-weight:bold;width:5%}
+.qdesc{width:30%}
+.qform{background:#fffde7;font-family:Consolas,monospace;font-size:0.9em;width:20%}
+.qans{background:#FCE4D6;font-weight:bold;width:10%}
+.qnote{background:#f0f0f0;font-size:0.85em;width:15%}
+@media print{body{background:white}.chapter{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="hero">
+<h1>Excel 函数练习册（增强版）</h1>
+<p>68道精选练习题 | 每个函数配套练习 | 从基础到进阶</p>
+</div>
+<div class="toc">
+<h3>目录</h3>
+<ul>
+<li><strong>第1章</strong> - 基础统计函数（SUM/AVERAGE/COUNT/MAX/MIN）- 8题</li>
+<li><strong>第2章</strong> - 数学运算函数（ROUND/ABS）- 6题</li>
+<li><strong>第3章</strong> - 条件判断函数（IF/AND/OR/IFERROR）- 10题</li>
+<li><strong>第4章</strong> - 条件统计函数（COUNTIF/SUMIF/AVERAGEIF）- 8题</li>
+<li><strong>第5章</strong> - 查找引用函数（VLOOKUP/XLOOKUP）- 8题</li>
+<li><strong>第6章</strong> - 文本处理函数（LEFT/MID/RIGHT/LEN/TRIM）- 8题</li>
+<li><strong>第7章</strong> - 日期时间函数（TODAY/YEAR/MONTH/DATEDIF）- 8题</li>
+<li><strong>第8章</strong> - 新函数（IFS/XLOOKUP）- 6题</li>
+<li><strong>第9章</strong> - 综合练习 - 6题</li>
+</ul>
+</div>
+
+<div class="chapter">
+<h2>第1章 基础统计函数</h2>
+<p class="intro"><strong>函数：</strong>SUM（求和）、AVERAGE（平均）、COUNT/COUNTA（计数）、MAX/MIN（最值）</p>
+
+<h4>【数据】销售员销售额</h4>
+<table>
+<tr><th>姓名</th><th>销售额（元）</th></tr>
+<tr><td>张三</td><td class="hl">8500</td></tr>
+<tr><td>李四</td><td class="hl">3200</td></tr>
+<tr><td>王五</td><td class="hl">7300</td></tr>
+<tr><td>赵六</td><td class="hl">9800</td></tr>
+<tr><td>钱七</td><td class="hl">3000</td></tr>
+<tr><td>孙八</td><td class="hl">5600</td></tr>
+</table>
+
+<table>
+<tr><th>题</th><th>题目</th><th>公式</th><th>答案</th><th>知识点</th></tr>
+<tr><td class="qnum">1-1</td><td class="qdesc">求所有销售员总销售额</td><td class="qform">=SUM(B2:B7)</td><td class="qans">37400</td><td class="qnote">SUM求和</td></tr>
+<tr><td class="qnum">1-2</td><td class="qdesc">求平均销售额</td><td class="qform">=AVERAGE(B2:B7)</td><td class="qans">6233</td><td class="qnote">AVERAGE平均</td></tr>
+<tr><td class="qnum">1-3</td><td class="qdesc">找最高销售额</td><td class="qform">=MAX(B2:B7)</td><td class="qans">9800</td><td class="qnote">MAX最大值</td></tr>
+<tr><td class="qnum">1-4</td><td class="qdesc">找最低销售额</td><td class="qform">=MIN(B2:B7)</td><td class="qans">3000</td><td class="qnote">MIN最小值</td></tr>
+<tr><td class="qnum">1-5</td><td class="qdesc">统计有多少员工</td><td class="qform">=COUNTA(A2:A7)</td><td class="qans">6</td><td class="qnote">COUNTA计数</td></tr>
+<tr><td class="qnum">1-6</td><td class="qdesc">销售额>7000的有几人</td><td class="qform">=COUNTIF(B2:B7,">7000")</td><td class="qans">3</td><td class="qnote">COUNTIF条件</td></tr>
+<tr><td class="qnum">1-7</td><td class="qdesc">销售额<5000的总和</td><td class="qform">=SUMIF(B2:B7,"<5000")</td><td class="qans">6200</td><td class="qnote">SUMIF条件</td></tr>
+<tr><td class="qnum">1-8</td><td>平均<6000显示需加油</td><td class="qform">=IF(AVERAGE(B2:B7)<6000,"需加油","不错")</td><td class="qans">不错</td><td>IF+AVE</td></tr>
+</table>
+</div>
+
+<div class="chapter">
+<h2>第2章 数学运算函数</h2>
+<p class="intro"><strong>函数：</strong>ROUND（四舍五入）、ABS（绝对值）</p>
+
+<h4>【数据】成绩与数值</h4>
+<table>
+<tr><th>项目</th><th>数值</th></tr>
+<tr><td>数学</td><td class="hl">85.67</td></tr>
+<tr><td>英语</td><td class="hl">92.39</td></tr>
+<tr><td>利润</td><td class="hl">-0.156</td></tr>
+</table>
+
+<table>
+<tr><th>题</th><th>题目</th><th>公式</th><th>答案</th><th>知识点</th></tr>
+<tr><td class="qnum">2-1</td><td class="qdesc">数学四舍五入到整数</td><td class="qform">=ROUND(B2,0)</td><td class="qans">86</td><td class="qnote">ROUND</td></tr>
+<tr><td class="qnum">2-2</td><td class="qdesc">英语保留1位小数</td><td class="qform">=ROUND(B3,1)</td><td class="qans">92.4</td><td class="qnote">ROUND</td></tr>
+<tr><td class="qnum">2-3</td><td class="qdesc">利润转绝对值</td><td class="qform">=ABS(B4)</td><td class="qans">0.156</td><td class="qnote">ABS</td></tr>
+<tr><td class="qnum">2-4</td><td class="qdesc">数学只入不舍</td><td class="qform">=ROUNDUP(B2,0)</td><td class="qans">86</td><td class="qnote">ROUNDUP</td></tr>
+<tr><td class="qnum">2-5</td><td class="qdesc">数学只舍不入</td><td class="qform">=ROUNDDOWN(B2,0)</td><td class="qans">85</td><td class="qnote">ROUNDDOWN</td></tr>
+<tr><td class="qnum">2-6</td><td class="qdesc">英语四舍五入到十位</td><td class="qform">=ROUND(B3,-1)</td><td class="qans">90</td><td class="qnote">ROUND负数</td></tr>
+</table>
+</div>
+
+<div class="chapter">
+<h2>第3章 条件判断函数</h2>
+<p class="intro"><strong>函数：</strong>IF、AND、OR、IFERROR</p>
+
+<h4>【数据】学生成绩</h4>
+<table>
+<tr><th>姓名</th><th>语文</th><th>数学</th><th>英语</th></tr>
+<tr><td>张三</td><td class="hl">85</td><td class="hl">92</td><td class="hl">78</td></tr>
+<tr><td>李四</td><td class="hl">65</td><td class="hl">58</td><td class="hl">72</td></tr>
+<tr><td>王五</td><td class="hl">91</td><td class="hl">88</td><td class="hl">95</td></tr>
+</table>
+
+<table>
+<tr><th>题</th><th>题目</th><th>公式</th><th>答案</th><th>知识点</th></tr>
+<tr><td class="qnum">3-1</td><td>张三数学是否及格</td><td class="qform">=IF(C2>=60,"及格","不及格")</td><td class="qans">及格</td><td>IF</td></tr>
+<tr><td class="qnum">3-2</td><td>李四成绩评级ABCDE</td><td class="qform">=IF(B3>=90,"A",IF(B3>=80,"B",IF(B3>=70,"C",IF(B3>=60,"D","E"))))</td><td class="qans">C</td><td>IF嵌套</td></tr>
+<tr><td class="qnum">3-3</td><td>张三双科及格</td><td class="qform">=IF(AND(B2>=60,C2>=60),"是","否")</td><td class="qans">是</td><td>AND</td></tr>
+<tr><td class="qnum">3-4</td><td>李四有高分(任一>=90)</td><td class="qform">=IF(OR(B3>=90,C3>=90,D3>=90),"有","无")</td><td class="qans">无</td><td>OR</td></tr>
+<tr><td class="qnum">3-5</td><td>王五平均分>=90优秀</td><td class="qform">=IF(AVERAGE(B4:D4)>=90,"优秀","一般")</td><td class="qans">优秀</td><td>IF+AVE</td></tr>
+<tr><td class="qnum">3-6</td><td>李四有挂科</td><td class="qform">=IF(OR(B3<60,C3<60,D3<60),"有","无")</td><td class="qans">有</td><td>OR</td></tr>
+<tr><td class="qnum">3-7</td><td>张三总分</td><td class="qform">=SUM(B2:D2)</td><td class="qans">255</td><td>SUM</td></tr>
+<tr><td class="qnum">3-8</td><td>避免除以0错误</td><td class="qform">=IFERROR(C3/B3,"错")</td><td class="qans">错</td><td>IFERROR</td></tr>
+<tr><td class="qnum">3-9</td><td>张三成绩评级</td><td class="qform">=IF(AVERAGE(B2:D2)>=90,"A",IF(AVERAGE(B2:D2)>=80,"B",IF(AVERAGE(B2:D2)>=70,"C",IF(AVERAGE(B2:D2)>=60,"D","E"))))</td><td class="qans">B</td><td>IF嵌套</td></tr>
+<tr><td class="qnum">3-10</td><td>李四需补考(平均<60)</td><td class="qform">=IF(AVERAGE(B3:D3)<60,"需补考","不需要")</td><td class="qans">不需要</td><td>IF+AVE</td></tr>
+</table>
+</div>
+
+<div class="chapter">
+<h2>第4章 条件统计函数</h2>
+<p class="intro"><strong>函数：</strong>COUNTIF、SUMIF、AVERAGEIF</p>
+
+<h4>【数据】员工部门销售</h4>
+<table>
+<tr><th>部门</th><th>销售额</th></tr>
+<tr><td>销售部</td><td class="hl">8500</td></tr>
+<tr><td>市场部</td><td class="hl">6200</td></tr>
+<tr><td>销售部</td><td class="hl">7300</td></tr>
+<tr><td>技术部</td><td class="hl">9800</td></tr>
+<tr><td>销售部</td><td class="hl">3000</td></tr>
+<tr><td>市场部</td><td class="hl">5600</td></tr>
+</table>
+
+<table>
+<tr><th>题</th><th>题目</th><th>公式</th><th>答案</th><th>知识点</th></tr>
+<tr><td class="qnum">4-1</td><td>销售部有几人与</td><td class="qform">=COUNTIF(A2:A7,"销售部")</td><td class="qans">3</td><td>COUNTIF</td></tr>
+<tr><td class="qnum">4-2</td><td>市场部有几人与</td><td class="qform">=COUNTIF(A2:A7,"市场部")</td><td class="qans">2</td><td>COUNTIF</td></tr>
+<tr><td class="qnum">4-3</td><td>销售部总销售额</td><td class="qform">=SUMIF(A2:A7,"销售部",B2:B7)</td><td class="qans">18800</td><td>SUMIF</td></tr>
+<tr><td class="qnum">4-4</td><td>市场部总销售额</td><td class="qform">=SUMIF(A2:A7,"市场部",B2:B7)</td><td class="qans">11800</td><td>SUMIF</td></tr>
+<tr><td class="qnum">4-5</td><td>销售部平均销售额</td><td class="qform">=AVERAGEIF(A2:A7,"销售部",B2:B7)</td><td class="qans">6267</td><td>AVERAGEIF</td></tr>
+<tr><td class="qnum">4-6</td><td>销售额>7000的人数</td><td class="qform">=COUNTIF(B2:B7,">7000")</td><td class="qans">3</td><td>COUNTIF</td></tr>
+<tr><td class="qnum">4-7</td><td>技术部平均销售额</td><td class="qform">=AVERAGEIF(A2:A7,"技术部",B2:B7)</td><td class="qans">9800</td><td>AVERAGEIF</td></tr>
+<tr><td class="qnum">4-8</td><td>销售额<5000的总和</td><td class="qform">=SUMIF(B2:B7,"<5000")</td><td class="qans">8000</td><td>SUMIF</td></tr>
+</table>
+</div>
+
+<div class="chapter">
+<h2>第5章 查找引用函数</h2>
+<p class="intro"><strong>函数：</strong>VLOOKUP、XLOOKUP</p>
+
+<h4>【数据】商品价格表</h4>
+<table>
+<tr><th>编号</th><th>名称</th><th>价格</th></tr>
+<tr><td>P001</td><td>笔记本</td><td class="hl">5999</td></tr>
+<tr><td>P002</td><td>鼠标</td><td class="hl">89</td></tr>
+<tr><td>P003</td><td>键盘</td><td class="hl">299</td></tr>
+<tr><td>P004</td><td>显示器</td><td class="hl">1299</td></tr>
+</table>
+
+<table>
+<tr><th>题</th><th>题目</th><th>公式</th><th>答案</th><th>知识点</th></tr>
+<tr><td class="qnum">5-1</td><td>查P002名称</td><td class="qform">=VLOOKUP("P002",A2:C5,2,FALSE)</td><td class="qans">鼠标</td><td>VLOOKUP</td></tr>
+<tr><td class="qnum">5-2</td><td>查P003价格</td><td class="qform">=VLOOKUP("P003",A2:C5,3,FALSE)</td><td class="qans">299</td><td>VLOOKUP</td></tr>
+<tr><td class="qnum">5-3</td><td>查P001价格(XLOOKUP)</td><td class="qform">=XLOOKUP("P001",A:A,C:C)</td><td class="qans">5999</td><td>XLOOKUP</td></tr>
+<tr><td class="qnum">5-4</td><td>查显示器编号</td><td class="qform">=XLOOKUP("显示器",B:B,A:A)</td><td class="qans">P004</td><td>XLOOKUP反向</td></tr>
+<tr><td class="qnum">5-5</td><td>查不存在的商品</td><td class="qform">=XLOOKUP("P999",A:A,C:C,"无")</td><td class="qans">无</td><td>XLOOKUP容错</td></tr>
+<tr><td class="qnum">5-6</td><td>查P004名称</td><td class="qform">=VLOOKUP("P004",A2:C5,2,FALSE)</td><td class="qans">显示器</td><td>VLOOKUP</td></tr>
+<tr><td class="qnum">5-7</td><td>查键盘价格</td><td class="qform">=XLOOKUP("键盘",B:B,C:C)</td><td class="qans">299</td><td>XLOOKUP</td></tr>
+<tr><td class="qnum">5-8</td><td>查P002价格</td><td class="qform">=VLOOKUP("P002",A2:C5,3,FALSE)</td><td class="qans">89</td><td>VLOOKUP</td></tr>
+</table>
+</div>
+
+<div class="chapter">
+<h2>第6章 文本处理函数</h2>
+<p class="intro"><strong>函数：</strong>LEFT、MID、RIGHT、LEN、TRIM、&</p>
+<h4>【数据】信息</h4>
+<table>
+<tr><th>内容</th><th>数据</th></tr>
+<tr><td>身份证</td><td class="hl">110101199003151234</td></tr>
+<tr><td>手机</td><td class="hl">13812345678</td></tr>
+</table>
+<table>
+<tr><th>题</th><th>题目</th><th>公式</th><th>答案</th></tr>
+<tr><td class="qnum">6-1</td><td>身份证前6位</td><td class="qform">=LEFT(A2,6)</td><td class="qans">110101</td></tr>
+<tr><td class="qnum">6-2</td><td>身份证7-14位</td><td class="qform">=MID(A2,7,8)</td><td class="qans">19900315</td></tr>
+<tr><td class="qnum">6-3</td><td>身份证后4位</td><td class="qform">=RIGHT(A2,4)</td><td class="qans">1234</td></tr>
+<tr><td class="qnum">6-4</td><td>手机前3位</td><td class="qform">=LEFT(A3,3)</td><td class="qans">138</td></tr>
+<tr><td class="qnum">6-5</td><td>身份证长度</td><td class="qform">=LEN(A2)</td><td class="qans">18</td></tr>
+<tr><td class="qnum">6-6</td><td>手机中间4位</td><td class="qform">=MID(A3,4,4)</td><td class="qans">2345</td></tr>
+<tr><td class="qnum">6-7</td><td>手机后4位</td><td class="qform">=RIGHT(A3,4)</td><td class="qans">5678</td></tr>
+<tr><td class="qnum">6-8</td><td>手机号位数</td><td class="qform">=LEN(A3)</td><td class="qans">11</td></tr>
+</table>
+</div>
+
+<div class="chapter">
+<h2>第7章 日期时间函数</h2>
+<p class="intro"><strong>函数：</strong>TODAY、YEAR、MONTH、DAY、DATEDIF</p>
+<table>
+<tr><th>题</th><th>题目</th><th>公式</th><th>答案</th></tr>
+<tr><td class="qnum">7-1</td><td>今天日期</td><td class="qform">=TODAY()</td><td class="qans">当前日期</td></tr>
+<tr><td class="qnum">7-2</td><td>2020-1-1至今几年</td><td class="qform">=DATEDIF("2020-1-1",TODAY(),"Y")</td><td class="qans">6</td></tr>
+<tr><td class="qnum">7-3</td><td>提取年份</td><td class="qform">=YEAR("2025-6-15")</td><td class="qans">2025</td></tr>
+<tr><td class="qnum">7-4</td><td>提取月份</td><td class="qform">=MONTH("2025-6-15")</td><td class="qans">6</td></tr>
+<tr><td class="qnum">7-5</td><td>提取日期</td><td class="qform">=DAY("2025-6-15")</td><td class="qans">15</td></tr>
+<tr><td class="qnum">7-6</td><td>计算天数差</td><td class="qform">=DATEDIF("2025-1-1","2025-6-15","D")</td><td class="qans">165</td></tr>
+<tr><td class="qnum">7-7</td><td>当前日期时间</td><td class="qform">=NOW()</td><td class="qans">当前时间</td></tr>
+<tr><td class="qnum">7-8</td><td>计算月数差</td><td class="qform">=DATEDIF("2025-1-1",TODAY(),"M")</td><td class="qans">14</td></tr>
+</table>
+</div>
+
+<div class="chapter">
+<h2>第8章 新函数（IFS/XLOOKUP）</h2>
+<p class="intro"><strong>函数：</strong>IFS、XLOOKUP</p>
+<table>
+<tr><th>题</th><th>题目</th><th>公式</th><th>答案</th></tr>
+<tr><td class="qnum">8-1</td><td>IFS评级(90A,80B,70C,60D)</td><td class="qform">=IFS(B2>=90,"A",B2>=80,"B",B2>=70,"C",B2>=60,"D",TRUE,"E")</td><td class="qans">A</td></tr>
+<tr><td class="qnum">8-2</td><td>XLOOKUP精确查找</td><td class="qform">=XLOOKUP("P002",A:A,C:C)</td><td class="qans">89</td></tr>
+<tr><td class="qnum">8-3</td><td>XLOOKUP反向查找</td><td class="qform">=XLOOKUP("键盘",B:B,A:A)</td><td class="qans">P003</td></tr>
+<tr><td class="qnum">8-4</td><td>XLOOKUP容错</td><td class="qform">=XLOOKUP("P999",A:A,C:C,"无")</td><td class="qans">无</td></tr>
+<tr><td class="qnum">8-5</td><td>IFS多条件</td><td class="qform">=IFS(A1>90,"优秀",A1>80,"良好",TRUE,"一般")</td><td class="qans">良好</td></tr>
+<tr><td class="qnum">8-6</td><td>XLOOKUP多列</td><td class="qform">=XLOOKUP("P001",A:A,C:C)</td><td class="qans">5999</td></tr>
+</table>
+</div>
+
+<div class="chapter">
+<h2>第9章 综合练习</h2>
+<p class="intro">综合运用多个函数解决问题</p>
+<table>
+<tr><th>题</th><th>题目</th><th>公式</th><th>答案</th></tr>
+<tr><td class="qnum">9-1</td><td>统计男员工销售额>10000</td><td class="qform">=SUMIFS(C:C,B:B,"男",C:C,">10000")</td><td class="qans">-</td></tr>
+<tr><td class="qnum">9-2</td><td>多条件判断</td><td class="qform">=IF(AND(A1>60,B1>60),"双及格","有挂科")</td><td class="qans">-</td></tr>
+<tr><td class="qnum">9-3</td><td>提取并计算</td><td class="qform">=LEFT(A1,4)+RIGHT(A1,4)</td><td class="qans">-</td></tr>
+<tr><td class="qnum">9-4</td><td>日期计算</td><td class="qform">=YEAR(TODAY())-YEAR(A1)</td><td class="qans">-</td></tr>
+<tr><td class="qnum">9-5</td><td>条件统计</td><td class="qform">=AVERAGEIF(A:A,"部门",B:B)</td><td class="qans">-</td></tr>
+<tr><td class="qnum">9-6</td><td>文本合并</td><td class="qform">=A1&"-"&B1&"-"&C1</td><td class="qans">-</td></tr>
+</table>
+</div>
+
+<div style="text-align:center;padding:30px;color:#777;border-top:2px solid #e0e0e0;margin-top:30px">
+<p><strong>Excel函数练习册</strong> | 68道精选练习题</p>
+<p style="margin-top:10px">配套教程：Excel教程_完整增强版.html</p>
+</div>
+</div>
+</body>
+</html>

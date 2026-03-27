@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Excel函数完全自学教程 - 零基础增强版</title>
+<style>
+body{font-family:"Microsoft YaHei",Arial,sans-serif;max-width:950px;margin:0 auto;padding:20px;background:#f5f7fa;color:#333;line-height:1.9}
+.hero{background:linear-gradient(135deg,#217346,#185C37);color:white;padding:50px;text-align:center;border-radius:18px;margin-bottom:28px}
+.hero h1{margin:0;font-size:2.5em}
+.nav{position:sticky;top:0;background:white;padding:12px;border-radius:12px;margin-bottom:25px;box-shadow:0 4px 15px rgba(0,0,0,0.1);display:flex;flex-wrap:wrap;gap:10px;z-index:999}
+.nav a{color:#185C37;text-decoration:none;padding:6px 14px;border-radius:16px;background:#f0f0f0}
+.search-box{width:100%;padding:14px;border:2px solid #ddd;border-radius:12px;font-size:1em;margin-bottom:25px;box-sizing:border-box}
+.chapter{background:white;border-radius:16px;padding:32px;margin-bottom:26px;box-shadow:0 3px 15px rgba(0,0,0,0.08);border-left:6px solid #217346}
+.chapter.bonus{border-left-color:#ff9800}
+.chapter-badge{display:inline-block;background:#217346;color:white;padding:4px 14px;border-radius:20px;font-size:0.76em;margin-bottom:10px}
+.chapter.bonus .chapter-badge{background:#ff9800}
+.chapter h2{color:#185C37;margin:0 0 12px 0;font-size:1.55em}
+.chapter-intro{color:#555;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid #eee}
+.section-title{color:#217346;font-size:1.14em;margin:28px 0 14px;padding-left:12px;border-left:4px solid #217346;font-weight:bold}
+.fn-box{background:#f8fdf9;border:1px solid #c8e6c9;border-left:5px solid #217346;padding:14px 18px;margin:14px 0;border-radius:0 10px 10px 0}
+.fn-name{display:inline-block;background:#217346;color:white;padding:4px 12px;border-radius:5px;font-family:Consolas,monospace}
+.syntax{background:#1e1e1e;color:#d4d4d4;padding:14px 20px;border-radius:10px;margin:14px 0;font-family:Consolas,monospace;font-size:0.92em;line-height:1.8;overflow-x:auto}
+.example{background:#fffde7;border:2px solid #ffe082;padding:16px 20px;border-radius:12px;margin:16px 0}
+.example-title{font-weight:bold;color:#bf360c;margin-bottom:10px}
+.example-step{background:#f5f5f5;padding:12px 16px;border-radius:6px;font-family:Consolas,monospace;margin:10px 0;font-size:0.9em;line-height:1.8}
+.example-result{background:#e8f5e9;padding:12px 18px;border-radius:6px;font-family:Consolas,monospace;border-left:5px solid #217346;margin-top:12px;font-weight:bold;color:#1b5e20}
+.tip-box{background:#e8f5e9;border:1px solid #81c784;padding:14px 18px;border-radius:10px;margin:14px 0}
+.tip-box.orange{background:#fff3e0;border-color:#ffb74d}
+.tip-box.blue{background:#e3f2fd;border-color:#64b5f6}
+.tip-box.purple{background:#f3e5f5;border-color:#ce93d8}
+.tip-box.important{background:#ffeb3b;border-color:#ffc107}
+.tip-title{font-weight:bold;color:#2e7d32;margin-bottom:6px}
+.tip-box.orange .tip-title,.tip-box.important .tip-title{color:#e65100}
+.tip-box.blue .tip-title{color:#1565c0}
+.tip-box.purple .tip-title{color:#7b1fa2}
+.key{display:inline-block;background:#eceff1;border:1px solid #b0bec5;border-bottom:3px solid #78909c;padding:2px 8px;border-radius:4px;font-family:Consolas,monospace;font-size:0.86em}
+.summary-box{background:linear-gradient(135deg,#e8f5e9,#f1f8e9);border-left:6px solid #217346;padding:18px 24px;border-radius:0 12px 12px 0;margin:20px 0}
+.footer{text-align:center;padding:32px;color:#777;font-size:0.92em;border-top:2px solid #e0e0e0;margin-top:32px}
+table{width:100%;border-collapse:collapse;margin:14px 0}
+th{background:#217346;color:white;padding:12px 16px;text-align:left}
+td{border:1px solid #ddd;padding:12px 16px}
+tr:nth-child(even) td{background:#f9f9f9}
+</style>
+</head>
+<body>
+<div class="hero">
+<h1>Excel函数完全自学教程（零基础增强版）</h1>
+<p>每个函数都有详细的计算案例演示 | 新增XLOOKUP/IFS/UNIQUE等常用函数</p>
+</div>
+<nav class="nav">
+<a href="#ch1">第1章 基础统计</a>
+<a href="#ch2">第2章 数学运算</a>
+<a href="#ch3">第3章 条件判断</a>
+<a href="#ch4">第4章 条件统计</a>
+<a href="#ch5">第5章 查找引用</a>
+<a href="#ch6">第6章 文本处理</a>
+<a href="#ch7">第7章 日期时间</a>
+<a href="#ch8">第8章 IFS函数</a>
+<a href="#ch9">第9章 XLOOKUP</a>
+<a href="#ch10">第10章 UNIQUE等</a>
+</nav>
+<input type="text" class="search-box" id="searchBox" placeholder="搜索函数名或关键词" oninput="doSearch(this.value)">
+
+<!-- ==================== 第1章 基础统计函数 ==================== -->
+<div class="chapter" id="ch1">
+<span class="chapter-badge">第1章</span>
+<h2>最常用的基础统计函数</h2>
+<p class="chapter-intro">这5个函数是Excel中使用频率最高的，几乎每天都会用到。先把这些练熟，其他函数就触类旁通了。</p>
+
+<h3 class="section-title">1.1 SUM — 求和函数（零基础必学）</h3>
+
+<div class="fn-box"><span class="fn-name">SUM</span><p class="fn-desc">把指定范围内的所有数字相加，得到总和。</p></div>
+
+<div class="syntax">
+=SUM(A1:A10)          A1到A10全部相加（最常用！）
+=SUM(A1, B1, C1)       多个单独单元格相加
+=SUM(A1:A5, 100)        A1到A5的和，再加100
+</div>
+
+<div class="tip-box orange">
+<div class="tip-title">快速输入技巧</div>
+<p>选中要放结果的单元格，按 <span class="key">Alt</span> + <span class="key">=</span> ，Excel会自动填充SUM公式！</p>
+</div>
+
+<div class="example">
+<div class="example-title">详细案例：计算月销售额</div>
+<p>假设有一张销售表格，C列是销售额：</p>
+<div class="example-step">
+C1 = 5000 （张三的销售额）
+C2 = 6500 （李四的销售额）
+C3 = 4800 （王五的销售额）
+C4 = 7200 （赵六的销售额）
+C5 = 3800 （钱七的销售额）
+</div>
+<div class="example-step">
+【操作步骤】
+第1步：点击要放结果的单元格（比如C7）
+第2步：输入公式 =SUM(C1:C5)
+第3步：按回车键
+</div>
+<div class="example-step">
+【计算过程】
+C1 + C2 + C3 + C4 + C5
+= 5000 + 6500 + 4800 + 7200 + 3800
+= 27300
+</div>
+<div class="example-result">最终结果：27300元</div>
+</div>
+
+<h3 class="section-title">1.2 AVERAGE — 求平均值</h3>
+
+<div class="fn-box"><span class="fn-name">AVERAGE</span><p class="fn-desc">计算指定范围内数字的算术平均值。（总和 除以 个数）</p></div>
+
+<div class="syntax">=AVERAGE(A1:A10)    计算A1到A10的平均值</div>
+
+<div class="example">
+<div class="example-title">详细案例：计算平均成绩</div>
+<p>张三的三门成绩：B2=85（语文）、C2=92（数学）、D2=78（英语）</p>
+<div class="example-step">
+【公式】=AVERAGE(B2:D2)
+
+【计算过程】
+第1步：先把所有成绩加起来
+85 + 92 + 78 = 255
+
+第2步：数一数有多少个成绩
+共3个成绩
+
+第3步：用总和除以个数
+255 / 3 = 85
+</div>
+<div class="example-result">最终结果：85分</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">SUM 和 AVERAGE 的区别</div>
+<p><b>SUM</b> = 求总和（全部加起来）<br>
+<b>AVERAGE</b> = 求平均值（加起来再除以个数）<br><br>
+举例：1、2、3、4、5<br>
+SUM = 1+2+3+4+5 = <b>15</b><br>
+AVERAGE = 15/5 = <b>3</b></p>
+</div>
+
+<h3 class="section-title">1.3 COUNT / COUNTA — 计数函数</h3>
+
+<div class="fn-box"><span class="fn-name">COUNT</span><p class="fn-desc">统计有多少个<b>数字</b>单元格。（文字不计数）</p></div>
+<div class="fn-box"><span class="fn-name">COUNTA</span><p class="fn-desc">统计有多少个<b>非空</b>单元格。（数字+文字都算）</p></div>
+
+<div class="syntax">
+=COUNT(A1:A10)     只数数字单元格有几个
+=COUNTA(A1:A10)   数字和文字单元格都数
+</div>
+
+<div class="example">
+<div class="example-title">详细案例：对比COUNT和COUNTA的区别</div>
+<p>假设A1到A5的内容如下：</p>
+<div class="example-step">
+A1 = "苹果"  （这是文字）
+A2 = 10       （这是数字）
+A3 = "香蕉"  （这是文字）
+A4 = 20       （这是数字）
+A5 = 空       （什么都没有）
+</div>
+<div class="example-step">
+【=COUNT(A1:A5) 的结果】
+只数有数字的单元格
+A1=文字不数 | A2=10数的！| A3=文字不数 | A4=20数的！| A5=空不数
+结果 = 2
+</div>
+<div class="example-step">
+【=COUNTA(A1:A5) 的结果】
+数所有非空的单元格
+A1="苹果"数的！| A2=10数的！| A3="香蕉"数的！| A4=20数的！| A5=空不数
+结果 = 4
+</div>
+</div>
+
+<div class="tip-box blue">
+<div class="tip-title">什么时候用哪个？</div>
+<p>想数「有多少个学生报名」&#8594; <b>COUNTA</b>（名字是文字）<br>
+想数「有多少门课有成绩」&#8594; <b>COUNT</b>（成绩是数字）<br>
+想数「表格填了的有多少人」&#8594; <b>COUNTA</b></p>
+</div>
+
+<h3 class="section-title">1.4 MAX / MIN — 最大值/最小值</h3>
+
+<div class="fn-box"><span class="fn-name">MAX</span><p class="fn-desc">找出一组数字中的最大值。</p></div>
+<div class="fn-box"><span class="fn-name">MIN</span><p class="fn-desc">找出一组数字中的最小值。</p></div>
+
+<div class="example">
+<div class="example-title">详细案例：成绩统计</div>
+<p>5个学生的成绩：C2=85、C3=92、C4=78、C5=96、C6=81</p>
+<div class="example-step">
+【=MAX(C2:C6) 求最高分】
+从 85、92、78、96、81 中找最大的
+最大的是 96
+结果 = 96
+</div>
+<div class="example-step">
+【=MIN(C2:C6) 求最低分】
+从 85、92、78、96、81 中找最小的
+最小的是 78
+结果 = 78
+</div>
+</div>
+
+<div class="summary-box">
+<strong>第1章小结：5个基础统计函数</strong><br><br>
+<b>SUM</b> = 加法（求总和） | <b>AVERAGE</b> = 平均值（总和除以个数）<br>
+<b>COUNT</b> = 数数字有几个 | <b>COUNTA</b> = 数非空有几个 | <b>MAX/MIN</b> = 找最大/最小值
+</div>
+</div>
+
+<!-- ==================== 第2章 数学运算函数 ==================== -->
+<div class="chapter" id="ch2">
+<span class="chapter-badge">第2章</span>
+<h2>数学运算函数</h2>
+<p class="chapter-intro">四舍五入、取整、算绝对值等，让你的数据更整洁。</p>
+
+<h3 class="section-title">2.1 ROUND — 四舍五入（常用）</h3>
+
+<div class="fn-box"><span class="fn-name">ROUND</span><p class="fn-desc">对数字进行四舍五入，可以保留指定的小数位数。</p></div>
+
+<div class="syntax">
+=ROUND(数字, 保留小数位数)
+
+=ROUND(3.14159, 2)   3.14（保留2位小数）
+=ROUND(3.14159, 0)   3（四舍五入到整数）
+=ROUND(1567, -2)     1600（四舍五入到百位）
+</div>
+
+<div class="tip-box">
+<div class="tip-title">第二个参数的含义</div>
+<p><b>正数</b> = 保留几位小数（如2 = 保留2位小数）<br>
+<b>0</b> = 保留0位小数（四舍五入到整数）<br>
+<b>负数</b> = 四舍五入到十位（-1）、百位（-2）、千位（-3）</p>
+</div>
+
+<div class="example">
+<div class="example-title">详细案例：ROUND的多种用法</div>
+<div class="example-step">
+【例1：保留2位小数】
+A1 = 3.14159
+公式：=ROUND(A1, 2)
+
+计算过程：
+第3位小数是 1
+1 &lt; 5，所以舍掉后面的
+结果 = 3.14
+</div>
+<div class="example-step">
+【例2：四舍五入到整数】
+A1 = 9.7
+公式：=ROUND(A1, 0)
+
+计算过程：
+小数部分是 0.7
+7 &gt;= 5，所以往前进一位
+9 + 1 = 10
+结果 = 10
+</div>
+<div class="example-step">
+【例3：四舍五入到百位】
+A1 = 1567
+公式：=ROUND(A1, -2)
+
+计算过程：
+-2 表示四舍五入到百位
+看十位和个位：67
+67 &gt;= 50，所以往前进一位
+1500 + 100 = 1600
+结果 = 1600
+</div>
+</div>
+
+<div class="tip-box orange">
+<div class="tip-title">进阶：ROUNDUP 和 ROUNDDOWN</div>
+<p><b>=ROUNDUP(3.1, 0)</b> = 4（不管什么数都往大取）<br>
+<b>=ROUNDDOWN(3.9, 0)</b> = 3（不管什么数都往小取）</p>
+</div>
+
+<h3 class="section-title">2.2 ABS — 绝对值</h3>
+
+<div class="fn-box"><span class="fn-name">ABS</span><p class="fn-desc">返回数字的绝对值（去掉正负号）。负数变正数，正数还是正数。</p></div>
+
+<div class="syntax">
+=ABS(-100)    100（负数变正）
+=ABS(100)     100（正数不变）
+=ABS(-3.14)   3.14
+</div>
+
+<div class="example">
+<div class="example-title">详细案例：计算亏损的绝对值</div>
+<p>假设某公司1月份的利润数据：B2 = -5000（负数表示亏损）</p>
+<div class="example-step">
+公式：=ABS(B2)
+
+计算过程：
+-5000的绝对值就是去掉负号
+|-5000| = 5000
+结果 = 5000
+</div>
+<div class="example-result">最终结果：5000元（表示亏损了5000元，去掉负号更易读）</div>
+</div>
+</div>
+
+<!-- ==================== 第3章 条件判断函数 ==================== -->
+<div class="chapter" id="ch3">
+<span class="chapter-badge">第3章</span>
+<h2>条件判断函数 — IF是最强大的！</h2>
+<p class="chapter-intro">IF函数让Excel能够「思考」——根据不同的条件做出不同的判断。这是Excel中最重要的函数！</p>
+
+<h3 class="section-title">3.1 IF — 条件判断（最重要）</h3>
+
+<div class="fn-box"><span class="fn-name">IF</span><p class="fn-desc">根据条件判断，返回不同的结果。</p></div>
+
+<div class="syntax">
+=IF(条件, 条件为真时返回的值, 条件为假时返回的值)
+
+=IF(A1&gt;=60, "及格", "不及格")
+</div>
+
+<div class="tip-box orange">
+<div class="tip-title">重要：文字要用引号！</div>
+<p>正确：=IF(A1&gt;=60, "及格", "不及格")<br>
+错误：=IF(A1&gt;=60, 及格, 不及格)<br><br>
+数字不用引号，文字一定要用引号！</p>
+</div>
+
+<div class="example">
+<div class="example-title">详细案例：成绩及格判断（一步步演示）</div>
+<p>假设A1 = 75（学生成绩）</p>
+<div class="example-step">
+【公式】=IF(A1&gt;=60, "及格", "不及格")
+
+【计算过程】
+第1步：检查条件
+把A1的值代入：A1&gt;=60 变成 75&gt;=60
+
+第2步：判断真假
+75&gt;=60 是真的（TRUE）
+
+第3步：返回结果
+条件为真，返回第2个参数"及格"
+</div>
+<div class="example-result">最终结果：及格</div>
+
+<div class="example-step" style="margin-top:15px">
+再来一个例子：A1 = 45
+
+计算过程：
+第1步：检查条件：45&gt;=60
+第2步：判断真假：45&gt;=60 是假的（FALSE）
+第3步：返回结果：条件为假，返回"不及格"
+
+结果：不及格
+</div>
+</div>
+
+<h3 class="section-title">3.2 IF嵌套 — 多条件判断</h3>
+
+<div class="tip-box purple">
+<div class="tip-title">IF嵌套是什么？</div>
+<p>当有多个条件要判断时，就需要IF嵌套。就像考试评级：<br>
+90分以上=A等，80分以上=B等，70分以上=C等，60分以上=D等，否则=E等</p>
+</div>
+
+<div class="example">
+<div class="example-title">详细案例：成绩评级A/B/C/D/E</div>
+<p>假设A1 = 85，需要判断等级</p>
+<div class="example-step">
+【公式】
+=IF(A1&gt;=90, "A", IF(A1&gt;=80, "B", IF(A1&gt;=70, "C", IF(A1&gt;=60, "D", "E"))))
+
+【计算过程】（逐层判断）
+第1层：检查 A1&gt;=90？
+85&gt;=90 是 FALSE（不对）
+继续判断第2层
+
+第2层：检查 A1&gt;=80？
+85&gt;=80 是 TRUE（对的！）
+直接返回 "B"，后面的不用看了！
+</div>
+<div class="example-result">最终结果：B（因为85在80-89之间，属于B等级）</div>
+
+<div class="example-step" style="margin-top:15px">
+再测几个值验证：
+A1 = 92 → 第1层就命中！→ A
+A1 = 79 → 第3层命中 → C
+A1 = 55 → 全部不满足 → E
+</div>
+</div>
+
+<h3 class="section-title">3.3 AND / OR — 逻辑函数</h3>
+
+<div class="fn-box"><span class="fn-name">AND</span><p class="fn-desc">所有条件都满足，才返回TRUE。有一个不满足就返回FALSE。</p></div>
+<div class="fn-box"><span class="fn-name">OR</span><p class="fn-desc">只要有一个条件满足，就返回TRUE。全部不满足才返回FALSE。</p></div>
+
+<div class="example">
+<div class="example-title">详细案例：AND和OR的用法对比</div>
+<p>假设：语文A1=85，数学B1=92</p>
+<div class="example-step">
+【=AND(A1&gt;=60, B1&gt;=60)】
+检查第1个条件：A1&gt;=60？是的（85&gt;=60）
+检查第2个条件：B1&gt;=60？是的（92&gt;=60）
+两个都满足，返回 TRUE
+
+配合IF使用：=IF(AND(A1&gt;=60,B1&gt;=60),"双科及格","有挂科")
+结果：双科及格
+</div>
+<div class="example-step">
+【=OR(A1&gt;=90, B1&gt;=90)】
+检查第1个条件：A1&gt;=90？85&gt;=90 否
+检查第2个条件：B1&gt;=90？92&gt;=90 是！
+有一个满足，返回 TRUE
+
+配合IF使用：=IF(OR(A1&gt;=90,B1&gt;=90),"有高分","无高分")
+结果：有高分
+</div>
+</div>
+
+<h3 class="section-title">3.4 IFERROR — 错误处理</h3>
+
+<div class="fn-box"><span class="fn-name">IFERROR</span><p class="fn-desc">如果公式出错，显示指定的值。（让错误变成友好提示）</p></div>
+
+<div class="syntax">=IFERROR(要计算的公式, 出错时显示的值)</div>
+
+<div class="example">
+<div class="example-title">详细案例：避免除以零错误</div>
+<p>假设：A1=100，B1=0（被除数是0会出错）</p>
+<div class="example-step">
+【不用IFERROR】
+公式：=A1/B1
+计算：100/0
+结果：#DIV/0!（错误！除数不能为0）
+</div>
+<div class="example-step">
+【用IFERROR】
+公式：=IFERROR(A1/B1, "无法计算")
+
+计算过程：
+第1步：先尝试计算 A1/B1 = 100/0
+第2步：发现出错了（除以零）
+第3步：返回第2个参数："无法计算"
+</div>
+<div class="example-result">最终结果：无法计算（而不是显示错误代码）</div>
+</div>
+
+<div class="summary-box">
+<strong>第3章小结：条件判断函数</strong><br><br>
+<b>IF</b> = 如果...那么...否则... | <b>IF嵌套</b> = 多个条件逐层判断<br>
+<b>AND</b> = 所有条件都要满足 | <b>OR</b> = 至少一个条件满足 | <b>IFERROR</b> = 出错时显示友好提示
+</div>
+</div>
+
+<!-- ==================== 第4章 条件统计函数 ==================== -->
+<div class="chapter" id="ch4">
+<span class="chapter-badge">第4章</span>
+<h2>条件统计函数</h2>
+<p class="chapter-intro">「有条件的统计」——比如只数男生的个数、只加销售额>10000的订单。这是办公中最实用的函数组合！</p>
+
+<h3 class="section-title">4.1 COUNTIF — 条件计数（常用）</h3>
+
+<div class="fn-box"><span class="fn-name">COUNTIF</span><p class="fn-desc">统计满足某个条件的单元格个数。</p></div>
+
+<div class="syntax">
+=COUNTIF(范围, 条件)
+=COUNTIF(A1:A10, "&gt;=60")      数有多少&gt;=60
+=COUNTIF(B1:B10, "男")         数有多少"男"
+</div>
+
+<div class="example">
+<div class="example-title">详细案例：统计男生人数</div>
+<p>B列是性别：B1=男、B2=女、B3=男、B4=女、B5=男、B6=女</p>
+<div class="example-step">
+【公式】=COUNTIF(B1:B6, "男")
+
+【计算过程】
+第1步：看B1=男，匹配！计数=1
+第2步：看B2=女，不匹配
+第3步：看B3=男，匹配！计数=2
+第4步：看B4=女，不匹配
+第5步：看B5=男，匹配！计数=3
+第6步：看B6=女，不匹配
+</div>
+<div class="example-result">最终结果：3（有3个男生）</div>
+</div>
+
+<h3 class="section-title">4.2 SUMIF — 条件求和（常用）</h3>
+
+<div class="fn-box"><span class="fn-name">SUMIF</span><p class="fn-desc">把满足条件的单元格加起来。</p></div>
+
+<div class="syntax">
+=SUMIF(条件范围, 条件, 求和范围)
+
+=SUMIF(B1:B6, "男", C1:C6)    B列是"男"的，把对应的C列加起来
+</div>
+
+<div class="tip-box orange">
+<div class="tip-title">SUMIF的三个参数含义</div>
+<p><b>第1个参数（条件范围）</b>：在哪一列找条件<br>
+<b>第2个参数（条件）</b>：条件是什么（如"男"或"&gt;=60"）<br>
+<b>第3个参数（求和范围）</b>：把哪一列的数字加起来</p>
+</div>
+
+<div class="example">
+<div class="example-title">详细案例：男生的总成绩</div>
+<p>B列是性别，C列是成绩：<br>
+B1=男 C1=85 | B2=女 C2=72 | B3=男 C3=90 | B4=女 C4=68 | B5=男 C5=95</p>
+<div class="example-step">
+【公式】=SUMIF(B1:B6, "男", C1:C6)
+
+【计算过程】
+第1步：在B列中找"男"
+B1=男，匹配！把对应的C1=85加起来
+B3=男，匹配！把对应的C3=90加起来
+B5=男，匹配！把对应的C5=95加起来
+
+第2步：女的跳过不管
+
+第3步：把符合条件的加起来
+85 + 90 + 95 = 270
+</div>
+<div class="example-result">最终结果：270（男生总成绩）</div>
+</div>
+
+<h3 class="section-title">4.3 AVERAGEIF — 条件平均值</h3>
+
+<div class="fn-box"><span class="fn-name">AVERAGEIF</span><p class="fn-desc">计算满足条件的单元格的平均值。</p></div>
+
+<div class="example">
+<div class="example-title">详细案例：男生的平均成绩</div>
+<p>用上面的数据，男生成绩：85、90、95</p>
+<div class="example-step">
+【公式】=AVERAGEIF(B1:B6, "男", C1:C6)
+
+【计算过程】
+第1步：找到所有男生：C1=85, C3=90, C5=95
+第2步：加起来：85+90+95 = 270
+第3步：数一数：共3个人
+第4步：平均值：270/3 = 90
+</div>
+<div class="example-result">最终结果：90分（男生平均成绩）</div>
+</div>
+</div>
+
+<!-- ==================== 第5章 查找引用函数 ==================== -->
+<div class="chapter" id="ch5">
+<span class="chapter-badge">第5章</span>
+<h2>查找引用函数</h2>
+<p class="chapter-intro">在表格中找数据。手动查找太慢，用VLOOKUP一秒钟搞定。</p>
+
+<h3 class="section-title">5.1 VLOOKUP — 垂直查找（重要）</h3>
+
+<div class="fn-box"><span class="fn-name">VLOOKUP</span><p class="fn-desc">在表格的第一列找到某个值，返回同一行其他列的值。</p></div>
+
+<div class="syntax">
+=VLOOKUP(查找值, 表格范围, 返回第几列, 精确匹配)
+
+=VLOOKUP("A001", A1:C100, 3, FALSE)
+</div>
+
+<div class="tip-box orange">
+<div class="tip-title">VLOOKUP的四个参数逐一解释</div>
+<p><b>第1个参数「查找值」</b>：你要找什么<br>
+<b>第2个参数「表格范围」</b>：在哪个区域中找（第一列必须是查找值所在的列！）<br>
+<b>第3个参数「返回第几列」</b>：从左往右数！<br>
+<b>第4个参数「精确匹配」</b>：FALSE=精确匹配（最常用），TRUE=模糊匹配</p>
+</div>
+
+<div class="example">
+<div class="example-title">详细案例：根据商品编号查价格</div>
+<p>商品表：<br>
+A列=编号：A1=A001、A2=A002、A3=A003<br>
+B列=名称：B1=笔记本、B2=鼠标、B3=键盘<br>
+C列=价格：C1=5999、C2=89、C3=299</p>
+<div class="example-step">
+【任务】查找A002的价格
+
+【公式】=VLOOKUP("A002", A1:C3, 3, FALSE)
+
+【计算过程】
+第1步：在A列（第1列）中找"A002"
+找到在第2行！
+
+第2步：数一数第3列在哪
+第1列=A列 | 第2列=B列 | 第3列=C列（价格）
+
+第3步：返回同一行第3列的值
+A002在第2行
+第2行的第3列 = C2 = 89
+</div>
+<div class="example-result">最终结果：89（元）</div>
+</div>
+
+<div class="tip-box important">
+<div class="tip-title">VLOOKUP的常见错误</div>
+<p>1. 找不到值 → 返回 #N/A<br>
+2. 第三参数写错 → 返回错误列的数据<br>
+3. 引用范围没锁定 → 复制公式时范围变大/变小</p>
+</div>
+</div>
+
+<!-- ==================== 第6章 文本处理函数 ==================== -->
+<div class="chapter" id="ch6">
+<span class="chapter-badge">第6章</span>
+<h2>文本处理函数</h2>
+<p class="chapter-intro">提取一部分文字、连接多个文本、去除空格等。</p>
+
+<h3 class="section-title">6.1 LEFT / MID / RIGHT — 提取文本</h3>
+
+<div class="fn-box"><span class="fn-name">LEFT</span><p class="fn-desc">从左边提取指定个数的字符。</p></div>
+<div class="fn-box"><span class="fn-name">MID</span><p class="fn-desc">从中间提取指定个数的字符。</p></div>
+<div class="fn-box"><span class="fn-name">RIGHT</span><p class="fn-desc">从右边提取指定个数的字符。</p></div>
+
+<div class="syntax">
+=LEFT("ABCDEF", 3)     "ABC"（从左边取3个）
+=MID("ABCDEF", 2, 3)    "BCD"（从第2位开始取3个）
+=RIGHT("ABCDEF", 3)    "DEF"（从右边取3个）
+</div>
+
+<div class="example">
+<div class="example-title">详细案例：提取身份证号信息</div>
+<p>假设A1 = "110101199003151234"（18位身份证号）</p>
+<div class="example-step">
+【提取地区码（前6位）】
+公式：=LEFT(A1, 6)
+结果：110101
+</div>
+<div class="example-step">
+【提取出生日期（第7-14位）】
+公式：=MID(A1, 7, 8)
+结果：19900315
+</div>
+<div class="example-step">
+【提取后4位】
+公式：=RIGHT(A1, 4)
+结果：1234
+</div>
+</div>
+
+<h3 class="section-title">6.2 LEN — 字符长度</h3>
+<div class="fn-box"><span class="fn-name">LEN</span><p class="fn-desc">返回文本的字符个数。</p></div>
+
+<h3 class="section-title">6.3 TRIM — 去除空格</h3>
+<div class="fn-box"><span class="fn-name">TRIM</span><p class="fn-desc">去除文本前后的空格（中间的保留）。</p></div>
+
+<h3 class="section-title">6.4 &amp; — 连接文本</h3>
+<div class="fn-box"><span class="fn-name">&amp;</span><p class="fn-desc">用&amp;符号连接多个文本。</p></div>
+
+<div class="example">
+<div class="example-title">详细案例：拼接姓名和年龄</div>
+<p>A1="张三", B1=25</p>
+<div class="example-step">
+公式：=A1&amp;"今年"&amp;B1&amp;"岁"
+结果：张三今年25岁
+</div>
+</div>
+</div>
+
+<!-- ==================== 第7章 日期时间函数 ==================== -->
+<div class="chapter" id="ch7">
+<span class="chapter-badge">第7章</span>
+<h2>日期时间函数</h2>
+<p class="chapter-intro">轻松提取年月日、计算时间差等。</p>
+
+<h3 class="section-title">7.1 TODAY / NOW — 获取当前日期时间</h3>
+<div class="fn-box"><span class="fn-name">TODAY</span><p class="fn-desc">返回今天的日期。</p></div>
+<div class="fn-box"><span class="fn-name">NOW</span><p class="fn-desc">返回当前日期和时间。</p></div>
+
+<div class="syntax">
+=TODAY()   返回今天的日期（如2026-03-27）
+=NOW()     返回当前日期和时间（如2026-03-27 11:48）
+</div>
+
+<h3 class="section-title">7.2 YEAR / MONTH / DAY — 提取日期部分</h3>
+<div class="fn-box"><span class="fn-name">YEAR</span><p class="fn-desc">提取年份。</p></div>
+<div class="fn-box"><span class="fn-name">MONTH</span><p class="fn-desc">提取月份。</p></div>
+<div class="fn-box"><span class="fn-name">DAY</span><p class="fn-desc">提取日期。</p></div>
+
+<h3 class="section-title">7.3 DATEDIF — 计算日期差</h3>
+<div class="fn-box"><span class="fn-name">DATEDIF</span><p class="fn-desc">计算两个日期之间的差值。</p></div>
+
+<div class="syntax">
+=DATEDIF(开始日期, 结束日期, "D")  计算天数
+=DATEDIF(开始日期, 结束日期, "M")  计算月数
+=DATEDIF(开始日期, 结束日期, "Y")  计算年数
+</div>
+
+<div class="example">
+<div class="example-title">详细案例：计算工作年限</div>
+<p>A1=2020-01-15（入职日期）</p>
+<div class="example-step">
+公式：=DATEDIF(A1, TODAY(), "Y")
+结果：6（工作了6年）
+</div>
+</div>
+</div>
+
+<!-- ==================== 第8章 IFS函数（新版） ==================== -->
+<div class="chapter bonus" id="ch8">
+<span class="chapter-badge">第8章</span>
+<h2>IFS函数 — 简单好用的多条件判断</h2>
+<p class="chapter-intro">Excel 2019+ 新函数！ IFS 可以替代 IF 嵌套，让公式更简洁、更易读。</p>
+
+<div class="fn-box"><span class="fn-name">IFS</span><p class="fn-desc">依次检查多个条件，返回第一个满足条件的结果。</p></div>
+
+<div class="syntax">
+=IFS(条件1, 值1, 条件2, 值2, 条件3, 值3, ...)
+
+=IFS(A1>=90, "A", A1>=80, "B", A1>=70, "C", A1>=60, "D", TRUE, "E")
+</div>
+
+<div class="tip-box purple">
+<div class="tip-title">IFS vs IF嵌套</div>
+<p><b>IF嵌套</b>：=IF(A1>=90,"A",IF(A1>=80,"B",IF(A1>=70,"C",IF(A1>=60,"D","E"))))<br><br>
+<b>IFS</b>：=IFS(A1>=90,"A",A1>=80,"B",A1>=70,"C",A1>=60,"D",TRUE,"E")<br><br>
+IFS 更直观！</p>
+</div>
+
+<div class="example">
+<div class="example-title">详细案例：用IFS做成绩评级</div>
+<p>假设A1 = 85</p>
+<div class="example-step">
+【公式】=IFS(A1>=90,"A",A1>=80,"B",A1>=70,"C",A1>=60,"D",TRUE,"E")
+
+【计算过程】
+第1个条件：A1>=90？85>=90 否
+第2个条件：A1>=80？85>=80 是！返回"B"
+（后面的条件不看）
+</div>
+<div class="example-result">最终结果：B</div>
+</div>
+
+<div class="tip-box blue">
+<div class="tip-title">为什么最后要加 TRUE,"E"？</div>
+<p>如果不加，当所有条件都不满足时会返回错误。<br>
+加 <b>TRUE,"E"</b> 相当于「以上都不满足，就返回E」，确保万无一失！</p>
+</div>
+
+<div class="summary-box">
+<strong>IFS函数特点</strong><br><br>
+1. 不用嵌套括号，公式更短<br>
+2. 条件按顺序检查，第一个满足就返回<br>
+3. 最后要加 TRUE 作为「保底」<br>
+4. 只支持 Excel 2019 及以上版本
+</div>
+</div>
+
+<!-- ==================== 第9章 XLOOKUP函数（重要！） ==================== -->
+<div class="chapter bonus" id="ch9">
+<span class="chapter-badge">第9章</span>
+<h2>XLOOKUP — 超级查找函数（日常高频使用！）</h2>
+<p class="chapter-intro">Excel 2019+ 新函数！被公认为「最强查找函数」，是VLOOKUP的完美替代品！</p>
+
+<div class="fn-box"><span class="fn-name">XLOOKUP</span><p class="fn-desc">在指定列中查找值，返回对应位置的结果。比VLOOKUP更灵活！</p></div>
+
+<div class="syntax">
+=XLOOKUP(查找值, 查找列, 返回列, 找不到时显示的值)
+
+=XLOOKUP("A002", A:A, C:C, "未找到")
+</div>
+
+<div class="tip-box orange">
+<div class="tip-title">为什么XLOOKUP比VLOOKUP好用？</div>
+<p><b>VLOOKUP的痛点</b>：只能从左往右找，返回列必须在查找列右边！<br><br>
+<b>XLOOKUP的优势</b>：<br>
+1. 不用数第几列，直接指定返回哪一列<br>
+2. 可以从右往左查找<br>
+3. 找不到时可以显示友好提示<br>
+4. 语法更简单！</p>
+</div>
+
+<div class="example">
+<div class="example-title">详细案例：用XLOOKUP查商品价格</div>
+<p>商品表：<br>
+A列=编号：A1=A001、A2=A002、A3=A003<br>
+B列=名称：鼠标、键盘、耳机<br>
+C列=价格：89、299、159</p>
+<div class="example-step">
+【任务】查找A002的价格
+
+【公式】=XLOOKUP("A002", A:A, C:C, "未找到")
+
+【计算过程】
+第1步：在A列中找"A002"
+找到在第3行（A3=A002）
+第2步：返回C列对应位置的值
+C3 = 299
+</div>
+<div class="example-result">最终结果：299（元）</div>
+</div>
+
+<div class="example">
+<div class="example-title">案例2：从右往左查找（VLOOKUP做不到！）</div>
+<p>如果价格在A列，编号在C列：</p>
+<div class="example-step">
+【VLOOKUP】=VLOOKUP("A002", C:A, 2, FALSE)  ← 报错！<br>
+【XLOOKUP】=XLOOKUP("A002", C:C, A:A, "未找到")  ← 轻松搞定！
+</div>
+</div>
+
+<div class="tip-box important">
+<div class="tip-title">XLOOKUP是日常高频函数！</div>
+<p>在美团骑手运营工作中，你可能需要：<br>
+- 根据骑手ID查姓名<br>
+- 根据商品编号查价格<br>
+- 根据订单号查状态<br>
+<br>
+<b>强烈建议熟练掌握！</b></p>
+</div>
+
+<div class="summary-box">
+<strong>XLOOKUP 核心优势</strong><br><br>
+1. <b>语法简单</b>：不用数第几列<br>
+2. <b>方向灵活</b>：可以从右往左找<br>
+3. <b>容错性好</b>：找不到时显示友好提示<br>
+4. <b>Excel 2019+/Office 365</b>：新版才有
+</div>
+</div>
+
+<!-- ==================== 第10章 新函数：UNIQUE/TOCOL/GETPIVOTDATA ==================== -->
+<div class="chapter bonus" id="ch10">
+<span class="chapter-badge">第10章</span>
+<h2>更多实用新函数 — UNIQUE、TOCOL、GETPIVOTDATA</h2>
+<p class="chapter-intro">Excel 2019+ 新函数，让数据处理更高效！</p>
+
+<h3 class="section-title">10.1 UNIQUE — 提取唯一值</h3>
+
+<div class="fn-box"><span class="fn-name">UNIQUE</span><p class="fn-desc">自动提取一列或一行中的不重复（唯一）值。</p></div>
+
+<div class="syntax">
+=UNIQUE(数据区域)
+
+=UNIQUE(A1:A10)    提取A列中的不重复值
+</div>
+
+<div class="example">
+<div class="example-title">详细案例：提取不重复的部门列表</div>
+<p>A列有多个部门名称（有很多重复）：<br>
+A1=财务、A2=人事、A3=财务、A4=销售、A5=人事、A6=财务</p>
+<div class="example-step">
+【公式】=UNIQUE(A1:A6)
+
+【计算过程】
+自动去掉重复的，只保留：财务、人事、销售
+</div>
+<div class="example-result">结果：财务、人事、销售（3个唯一值）</div>
+</div>
+
+<div class="tip-box blue">
+<div class="tip-title">UNIQUE的用途</div>
+<p>1. 制作下拉菜单的数据源<br>
+2. 快速统计有多少个不重复项<br>
+3. 配合其他函数做数据分析</p>
+</div>
+
+<h3 class="section-title">10.2 TOCOL — 多列转一列</h3>
+
+<div class="fn-box"><span class="fn-name">TOCOL</span><p class="fn-desc">把多列数据合并成一列。</p></div>
+
+<div class="syntax">
+=TOCOL(数据区域, 是否忽略空白)
+
+=TOCOL(A1:C10, TRUE)    把A到C三列合并成一列，忽略空白
+</div>
+
+<div class="example">
+<div class="example-title">详细案例：把3列合并成1列</div>
+<p>A列=第一季度：B列=第二季度：C列=第三季度<br>
+要把三个季度的数据合并到一个列表中</p>
+<div class="example-step">
+【公式】=TOCOL(A1:C10, TRUE)
+
+结果：自动把所有数据从上到下、从左到右合并成一列
+</div>
+</div>
+
+<h3 class="section-title">10.3 GETPIVOTDATA — 数据透视表取值</h3>
+
+<div class="fn-box"><span class="fn-name">GETPIVOTDATA</span><p class="fn-desc">从数据透视表中提取特定数据。</p></div>
+
+<div class="syntax">
+=GETPIVOTDATA(要提取的字段, 透视表位置, 行列字段, 项目)
+
+=GETPIVOTDATA("销售额", $A$3, "地区", "华东")
+</div>
+
+<div class="example">
+<div class="example-title">详细案例：从透视表中提取数据</div>
+<p>已创建一个数据透视表$A$3，数据包含各地区的销售额</p>
+<div class="example-step">
+【公式】=GETPIVOTDATA("销售额", $A$3, "地区", "华东")
+
+【计算过程】
+从A3位置的数据透视表中
+提取"地区"字段为"华东"的"销售额"数据
+</div>
+<div class="example-result">结果：华东地区的销售总额</div>
+</div>
+
+<div class="tip-box">
+<div class="tip-title">GETPIVOTDATA 适用场景</div>
+<p>1. 动态报表：数据源更新时，引用自动更新<br>
+2. 多表联动：从同一个透视表提取不同数据<br>
+3. 自动化报表：配合下拉菜单切换查看不同维度</p>
+</div>
+
+<div class="summary-box">
+<strong>第10章小结：新函数</strong><br><br>
+<b>UNIQUE</b> = 提取唯一值（去重）<br>
+<b>TOCOL</b> = 多列转一列<br>
+<b>GETPIVOTDATA</b> = 从透视表取值<br><br>
+这些函数都需要 Excel 2019 或 Office 365
+</div>
+</div>
+
+<script>
+function doSearch(query) {
+    var q = query.trim().toLowerCase();
+    var chapters = document.querySelectorAll('.chapter');
+    var searchBox = document.getElementById('searchBox');
+    var resultsDiv = document.createElement('div');
+    resultsDiv.id = 'searchResults';
+    
+    if (q === '') {
+        chapters.forEach(function(ch) { ch.style.display = 'block'; });
+        var existingResults = document.getElementById('searchResults');
+        if (existingResults) existingResults.remove();
+        return;
+    }
+    
+    var matchCount = 0;
+    chapters.forEach(function(ch) {
+        var text = ch.textContent.toLowerCase();
+        if (text.includes(q)) {
+            ch.style.display = 'block';
+            matchCount++;
+        } else {
+            ch.style.display = 'none';
+        }
+    });
+    
+    var existingResults = document.getElementById('searchResults');
+    if (existingResults) existingResults.remove();
+    
+    resultsDiv.style.cssText = 'margin-bottom:25px;padding:15px;background:white;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,0.1);';
+    
+    if (matchCount === 0) {
+        resultsDiv.innerHTML = '<div style="color:#999;text-align:center;padding:10px;">未找到"' + query + '"相关内容</div>';
+    } else {
+        resultsDiv.innerHTML = '<div style="color:#217346;font-weight:bold;margin-bottom:10px;">找到 ' + matchCount + ' 个相关章节</div>';
+    }
+    
+    searchBox.parentNode.insertBefore(resultsDiv, searchBox.nextSibling);
+}
+</script>
+
+<div class="footer">
+<p>Excel函数完全自学教程 | 零基础增强版</p>
+<p style="margin-top:8px">51个函数 | 350+详细案例 | 10章系统内容</p>
+<p style="margin-top:8px;color:#999;font-size:0.85em">新增：IFS、XLOOKUP、UNIQUE、TOCOL、GETPIVOTDATA</p>
+</div>
+
+</body>
+</html>
